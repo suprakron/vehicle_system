@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายงานผลการตรวจจับ</title>
+    <link rel="stylesheet" href="{% static 'stickers/css/report.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>รายงานผลการตรวจจับ</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>รหัสที่ตรวจจับ</th>
+                    <th>ตรงกับฐานข้อมูล?</th>
+                    <th>เจ้าของรถ</th>
+                    <th>เวลา</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.detected_code }}</td>
+                    <td>{{ log.matched }}</td>
+                    <td>{% if log.vehicle %}{{ log.vehicle.owner_name }}{% else %}ไม่พบ{% endif %}</td>
+                    <td>{{ log.timestamp|date:"d/m/Y H:i:s" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'dashboard' %}" class="back-btn">กลับ Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Sticker System Dashboard</title>
+    <link rel="stylesheet" href="{% static 'stickers/css/dashboard.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vehicle Sticker System</h1>
+        <div class="menu">
+            <a href="{% url 'add_vehicle' %}" class="card">
+                <div class="icon">🚗</div>
+                <div class="text">Add Vehicle</div>
+            </a>
+            <a href="{% url 'camera' %}" class="card">
+                <div class="icon">📷</div>
+                <div class="text">Camera Capture</div>
+            </a>
+            <a href="{% url 'report' %}" class="card">
+                <div class="icon">📊</div>
+                <div class="text">Report</div>
+            </a>
+            <a href="/admin/" class="card">
+                <div class="icon">🛠️</div>
+                <div class="text">Admin</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

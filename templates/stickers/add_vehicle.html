@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>บันทึกข้อมูลสติกเกอร์</title>
+    <link rel="stylesheet" href="{% static 'stickers/css/add_vehicle.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>บันทึกข้อมูลสติกเกอร์</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label>รหัสสติกเกอร์:</label>
+            <input type="text" name="sticker_code" placeholder="เช่น ABC123" required>
+            <label>ชื่อเจ้าของรถ:</label>
+            <input type="text" name="owner_name" placeholder="เช่น นายสมชาย ใจดี" required>
+            <button type="submit">บันทึก</button>
+        </form>
+        <div class="links">
+            <a href="{% url 'camera' %}">ไปหน้า Camera Capture</a>
+            <a href="{% url 'dashboard' %}">กลับ Dashboard</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+/* --- Reset & Font --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #e0f7f1, #f0f4f8);
+}
+
+/* --- Container --- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+/* --- Heading --- */
+h1 {
+    color: #00796b;
+    font-size: 40px;
+    margin-bottom: 60px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --- Menu Cards --- */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #e0f7fa);
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    width: 220px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #00796b;
+    font-size: 22px;
+    transition: all 0.4s ease;
+    perspective: 1000px;
+}
+
+.card .icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+
+/* --- Hover Effect --- */
+.card:hover {
+    transform: translateY(-15px) scale(1.08) rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    background: linear-gradient(145deg, #b2dfdb, #80cbc4);
+    color: #004d40;
+}
+
+.card:hover .icon {
+    transform: rotate(20deg) scale(1.25);
+}
+
+/* --- Responsive --- */
+@media (max-width: 800px) {
+    .menu {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        width: 180px;
+        height: 180px;
+        font-size: 18px;
+    }
+    .card .icon {
+        font-size: 50px;
+    }
+}

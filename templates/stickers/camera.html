@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Camera Capture</title>
+    <link rel="stylesheet" href="{% static 'stickers/css/camera.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>ตรวจจับสติกเกอร์แบบเรียลไทม์</h1>
+        <div class="video-wrapper">
+            <video id="video" autoplay></video>
+        </div>
+        <div class="info">
+            <p>รหัสล่าสุด: <span id="latestCode">-</span></p>
+            <p>ตรงกับฐานข้อมูล: <span id="matched">-</span></p>
+        </div>
+        <a href="{% url 'dashboard' %}" class="back-btn">กลับ Dashboard</a>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        // เปิดกล้อง
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => { video.srcObject = stream; })
+                .catch(err => { console.error('Error accessing camera:', err); });
+        }
+
+        // ฟังก์ชันจับ frame จาก video
+        function captureFrame() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/png'); // ส่งไป server
+        }
+
+        // ส่ง frame ไป server ทุก 2 วินาที
+        setInterval(() => {
+            const imageData = captureFrame();
+
+            fetch("{% url 'camera_api' %}", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `image=${encodeURIComponent(imageData)}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.detected_text) {
+                    document.getElementById('latestCode').innerText = data.detected_text;
+                    document.getElementById('matched').innerText = data.matched ? "ตรงกับฐานข้อมูล" : "ไม่พบ";
+                }
+            })
+            .catch(err => console.error(err));
+        }, 2000);
+    </script>
+</body>
+
+</html>

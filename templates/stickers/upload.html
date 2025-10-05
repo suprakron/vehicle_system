@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ตรวจจับสติกเกอร์</title>
+    <link rel="stylesheet" href="{% static 'stickers/css/upload.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>ตรวจจับสติกเกอร์</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="image" required>
+            <button type="submit">อัพโหลด</button>
+        </form>
+
+        {% if detected_text %}
+        <div class="result">
+            <p>ตรวจจับได้: <strong>{{ detected_text }}</strong></p>
+            <p>{% if matched %}ตรงกับฐานข้อมูลแล้ว{% else %}ไม่พบในฐานข้อมูล{% endif %}</p>
+        </div>
+        {% endif %}
+
+        <div class="links">
+            <a href="{% url 'report' %}">ดูรายงานผล</a>
+            <a href="{% url 'dashboard' %}">กลับ Dashboard</a>
+        </div>
+    </div>
+</body>
+
+</html>
